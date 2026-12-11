@@ -2,12 +2,29 @@
 
 Compare two folders and save every pair of files with identical content to a CSV file.
 
+## Setup (first time only)
+
+From the project folder, create a virtual environment and install the dev requirements:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements-dev.txt
+```
+
+If `python` fails to start (e.g. "No module named 'encodings'"), that Python install is broken; create the venv with a working one instead, e.g. `py -3.13 -m venv .venv`.
+
 ## Usage
 
-```
-python -m pythcompare FOLDER_A FOLDER_B -o matches.csv
+Activate the virtual environment, then run the tool with the two folders to compare:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+(.venv) PS C:\NewSkillsPratice\Python\pythcompare> python -m pythcompare "C:\SET\web-specsite" "C:\SET_7.0\web-specsite" -o matches.csv
 ```
 
+- `-o matches.csv` is the output file (default: `matches.csv` in the current folder).
+- Put paths in quotes if they contain spaces.
 - Both folders are scanned recursively.
 - Files match when their bytes are identical, regardless of file name or subfolder.
 - Nothing is modified or deleted; unreadable files are skipped with a warning on stderr.
