@@ -36,6 +36,27 @@ UTF-8 CSV with header `path_a,path_b,size_bytes`, one row per matching pair (`pa
 
 Note: all empty (zero-byte) files are byte-identical, so they match each other.
 
+## Deleting duplicates
+
+Once you have a CSV from the compare step, you can delete the duplicate files listed in its `path_b` column (folder A is always kept):
+
+```powershell
+# Preview only (default): lists what would be deleted, deletes nothing
+python -m pythcompare.delete matches.csv
+
+# Actually delete (asks for confirmation first)
+python -m pythcompare.delete matches.csv --delete
+
+# Delete without the confirmation prompt
+python -m pythcompare.delete matches.csv --delete --yes
+```
+
+- Before each deletion the tool re-checks that the `path_b` file still exists and is still byte-identical to its `path_a` file; otherwise it is skipped with a warning.
+- A file that is also listed in the `path_a` column of any row is never deleted.
+- Deletion is **permanent** (no recycle bin) and empty folders are left in place.
+- Review the preview first: the report can include zero-byte files (they all match each other) and files inside `.git` folders. Edit the CSV to remove rows you want to keep.
+- Exit code: 0 on success/dry run/declined, 1 if any deletion failed, 2 if the CSV is unusable.
+
 ## Development
 
 ```
